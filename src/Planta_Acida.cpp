@@ -10,7 +10,7 @@ Planta_Acida::Planta_Acida()
     x = 680.f;
     y = 510.f;
     vidas = 20;
-    danoContato = 1;
+    danoContato = 3;
     pontosAoMorrer = 150;
 
     retangulo->setSize({47.f, 50.f});
@@ -123,10 +123,15 @@ void Planta_Acida::salvar()
 
 void Planta_Acida::danificar(Jogador* pJogador)
 {
-    if (pJogador != nullptr)
-        pJogador->receberDano(danoContato);
-}
+    if (pJogador != nullptr){
 
+        const float centroPlanta = x + retangulo->getSize().x / 2.f;
+        const float centroJogador = alvo->getX() + 20.f; // Ajuste conforme hitbox do seu jogador
+        float direcao = (centroJogador >= centroPlanta) ? 1.f : -1.f;
+        pJogador->receberDano(danoContato);
+        pJogador->arremessar(direcao * 2.f);
+    }
+}
 Projetil_Acido* Planta_Acida::getProjetil() const
 {
     return pAcido;
