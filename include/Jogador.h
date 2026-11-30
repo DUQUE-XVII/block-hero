@@ -10,7 +10,7 @@ class Jogador : public Personagem {
         bool teclaCimaAnterior;
         float velocidade = 4.f;
         const float gravidade = 0.6f;
-        const float forcaPulo = -14.f;
+        const float forcaPulo = -16.f;
 
     public:
         int vidas;

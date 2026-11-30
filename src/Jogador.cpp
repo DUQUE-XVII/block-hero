@@ -17,7 +17,7 @@ Jogador::Jogador()
     xAnterior = x;
     yAnterior = y;
 
-    retangulo->setSize({50.f, 40.f});
+    retangulo->setSize({40.f, 40.f});
     retangulo->setFillColor(sf::Color::White);
     carregarTextura("assets/Jogador/Heroi.png");
     retangulo->setPosition({x, y});

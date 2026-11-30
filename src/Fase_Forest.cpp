@@ -17,6 +17,7 @@ Fase_Forest::Fase_Forest(Jogador* jogador)
 
 // Ajuste o caminho e o retângulo conforme a resolução real da sua imagem
     carregarTextura("assets/Fundo/floresta.jpg", sf::IntRect({0, 0}, {663, 442}));
+
 }
 
 Fase_Forest::~Fase_Forest() {}
@@ -34,6 +35,7 @@ void Fase_Forest::iniciarFase()
     }
 
     criarLimitesArena();
+
 
     int numPlats = sortear(3, 5);
     int numLamas = sortear(3, 5);

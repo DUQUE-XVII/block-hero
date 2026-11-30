@@ -25,6 +25,10 @@ Planta_Acida::~Planta_Acida()
     pAcido = nullptr;
 }
 
+#include "Planta_Acida.h"
+#include <cmath>   // Necessário para std::abs
+#include <iostream> // Necessário para stderr
+
 void Planta_Acida::executar()
 {
     if (!estaVivo() && pAcido->estaAtivo()){
@@ -33,25 +37,69 @@ void Planta_Acida::executar()
     }
     else if(!estaVivo())
         return;
-    // O projétil continua se movimentando mesmo depois de ser disparado.
+
     pAcido->executar();
+
+    // === INÍCIO DA LÓGICA DO MODO FÚRIA (Sem alterar o .h) ===
+    static sf::Texture texturaNormal;
+    static sf::Texture texturaFuria;
+    static bool texturasCarregadas = false;
+    static bool carregouNormal = false;
+    static bool carregouFuria = false;
+
+    if (!texturasCarregadas) {
+        carregouNormal = texturaNormal.loadFromFile("assets/Inimigos/Planta.png"); // ajuste o caminho
+        carregouFuria = texturaFuria.loadFromFile("assets/Inimigos/Planta_Furia.jpg");   // ajuste o caminho
+        texturasCarregadas = true;
+        if (!carregouNormal || !carregouFuria) {
+             std::cerr << "Erro ao carregar texturas da Planta!" << std::endl;
+        }
+    }
+
+    bool emFuria = false;
+
+    // 1. Fúria por Dano Baixo (metade da vida ou menos)
+    if (vidas <= 5.f) {
+        emFuria = true;
+    }
+
+    // 2. Fúria por Proximidade (se o jogador estiver a menos de 250 pixels)
+    // Assumindo que 'alvo' é o ponteiro do Jogador na classe base
+    if (alvo != nullptr && retangulo != nullptr) {
+        float distX = std::abs(alvo->getX() - x);
+        float distY = std::abs(alvo->getY() - y);
+
+        if (distX < 250.f && distY < 150.f) {
+            emFuria = true;
+        }
+    }
+
+    // Aplica os efeitos visuais e de velocidade
+    if (emFuria) {
+        tempoRecarga = 5; // Recarga rápida (aprox. 0.5s a 60 FPS)
+
+    }
+    else {
+        tempoRecarga = 90; // Recarga normal
+
+    }
+    // === FIM DA LÓGICA DO MODO FÚRIA ===
 
     if (alvo == nullptr || pAcido->estaAtivo())
         return;
 
-    // Conta quadros: 90 quadros equivalem a cerca de 1,5 s em 60 FPS.
     ++contadorTempo;
-    if (contadorTempo < tempoRecarga)
+    if (contadorTempo < tempoRecarga) // tempoRecarga agora muda dinamicamente
         return;
 
     // Compara os centros para decidir para qual lado atirar.
     const float centroPlanta = x + retangulo->getSize().x / 2.f;
-    const float centroJogador = alvo->getX() + 20.f;
+    const float centroJogador = alvo->getX() + 20.f; // Ajuste conforme hitbox do seu jogador
     const float direcao = (centroJogador >= centroPlanta) ? 1.f : -1.f;
 
     const float larguraProjetil = 14.f;
     const float inicioX = (direcao > 0.f) ? x + retangulo->getSize().x : x - larguraProjetil;
-    const float inicioY = y + 20.f;
+    const float inicioY = y + 20.f; // Ajuste conforme necessário
 
     pAcido->ativar(inicioX, inicioY, direcao);
     contadorTempo = 0;

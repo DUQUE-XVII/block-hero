@@ -1,5 +1,5 @@
+Heroi 5200
+Heroi 5150
+Heroi 4950
 Heroi 4500
-Heroi 4300
-Heroi 4300
-Heroi 4100
-Heroi 3500
+Heroi 4500

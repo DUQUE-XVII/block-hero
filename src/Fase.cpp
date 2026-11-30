@@ -38,11 +38,35 @@ int Fase::sortear(int minimo, int maximo)
 }
 
 void Fase::criarLimitesArena() {
+    static sf::Texture texturaTerra;
+    static sf::Texture texturaRocha;
+    static bool carregou = false;
+
+    if (!carregou) {
+        texturaTerra.loadFromFile("assets/Obstaculos/chao1.jpg");       // ajuste os caminhos
+        texturaRocha.loadFromFile("assets/Obstaculos/chao2.jpg");
+        texturaTerra.setRepeated(true);
+        texturaRocha.setRepeated(true);
+        carregou = true;
+    }
+
+    Plataforma* chao = new Plataforma(0, 560, 800, 40);
+
+    if (chao->getForma() != nullptr) {
+        if (numeroFase == 1) {
+            chao->getForma()->setTexture(&texturaTerra);
+        } else {
+            chao->getForma()->setTexture(&texturaRocha);
+        }
+        chao->getForma()->setFillColor(sf::Color::White);
+        chao->getForma()->setTextureRect(sf::IntRect({0, 0}, {800, 40}));
+    }
+
     Obstaculo* limites[] = {
-        new Plataforma(0, 560, 800, 40),    // chão
-        new Plataforma(0, 0, 800, 20),      // teto
-        new Plataforma(0, 0, 20, 600),      // parede esquerda
-        new Plataforma(780, 0, 20, 600)     // parede direita
+        chao,                           // chão
+        new Plataforma(0, 0, 800, 20),  // teto
+        new Plataforma(0, 0, 20, 600),  // parede esquerda
+        new Plataforma(780, 0, 20, 600) // parede direita
     };
 
     for (Obstaculo* p : limites) {
@@ -147,8 +171,8 @@ list<Plataforma*> Fase::gerarPlataformasAleatorias(int quantidade)
     const int andares[3] = {425, 290, 155};
     const int espessura  = 20;
     const int xMin = 40, xMax = 760;
-    const int folga   = 60;
-    const int alcance = 110;
+    const int folga   = 70;
+    const int alcance = 120;
 
     struct Dados { int andar, x, largura; };
     list<Dados> feitas;

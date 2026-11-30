@@ -1,0 +1,143 @@
+================================================================================
+
+                        BLOCK HERO - ARQUIVO LEIAME
+
+================================================================================
+
+
+
+Disciplina: Técnicas de Programação (CSE20 - Turma S71)
+
+Instituição: Universidade Tecnológica Federal do Paraná (UTFPR) - Campus Curitiba
+
+Departamento: Departamento Acadêmico de Informática (DAINF)
+
+Professor: Prof. Dr. Jean M. Simão
+
+Autores: André Frias e João Luiz Prado
+
+Repositório GitHub: https://github.com/DUQUE-XVII/block-hero.git (branch: master)
+
+
+
+--------------------------------------------------------------------------------
+
+1. AMBIENTE DE DESENVOLVIMENTO E EXECUÇÃO
+
+--------------------------------------------------------------------------------
+
+- Sistema Operacional (S.O.): Windows 10 (64 bits)
+
+- IDE / Compilador: Code::Blocks 25.03 (compilador MinGW-w64 / GCC, padrão C++17)
+
+- Biblioteca Gráfica: SFML 3.1.0 (Simple and Fast Multimedia Library)
+
+  * Módulos utilizados: sfml-graphics, sfml-window, sfml-system
+
+
+
+--------------------------------------------------------------------------------
+
+2. ESTRUTURA DE DIRETÓRIOS NECESSÁRIA PARA EXECUÇÃO
+
+--------------------------------------------------------------------------------
+
+Para que o executável carregue corretamente as fontes, sprites, imagens de
+
+fundo e arquivos de salvamento/ranking, mantenha a seguinte estrutura na mesma
+
+pasta onde o programa é executado:
+
+
+
+BlockHero/
+
+ ├── BlockHero.exe          (Executável compilado)
+
+ ├── sfml-graphics-3.dll    (DLLs do SFML 3.1.0)
+
+ ├── sfml-window-3.dll
+
+ ├── sfml-system-3.dll
+
+ ├── assets/                (Sprites dos personagens, fontes e imagens de fundo)
+
+ │    └── Fundo/
+
+ │         ├── floresta.jpg
+
+ │         └── caverna.jpg
+
+ └── saves/                 (Criada automaticamente ao salvar partida/ranking)
+
+      ├── ranking.txt
+
+      ├── fase.txt
+
+      ├── jogador.txt
+
+      ├── obstaculos.txt
+
+      └── inimigos.txt
+
+
+
+--------------------------------------------------------------------------------
+
+3. COMO COMPILAR NO CODE::BLOCKS 25.03
+
+--------------------------------------------------------------------------------
+
+1. Abra o arquivo de projeto (.cbp) no Code::Blocks 25.03.
+
+2. Verifique em "Project -> Build options":
+
+   - Compiler settings: habilite o padrão C++17 (-std=c++17).
+
+   - Search directories -> Compiler: aponte para a pasta "include" do SFML 3.1.0.
+
+   - Search directories -> Linker: aponte para a pasta "lib" do SFML 3.1.0.
+
+   - Linker settings: vincule sfml-graphics, sfml-window e sfml-system.
+
+3. Compile e execute com Build and Run (F9).
+
+
+
+--------------------------------------------------------------------------------
+
+4. CONTROLES E FUNCIONALIDADES DO JOGO
+
+--------------------------------------------------------------------------------
+
+- Menu Principal / Menu de Pausa:
+
+  * Setas (Cima / Baixo): Navegar entre as opções
+
+  * Enter: Confirmar seleção
+
+- Durante a Partida:
+
+  * Setas (Esquerda / Direita): Movimentar o personagem
+
+  * Seta (Cima): Pular (e neutralizar inimigos ao saltar sobre eles)
+
+  * ESC: Pausar o jogo (permite continuar, salvar partida ou voltar ao menu)
+
+
+
+--------------------------------------------------------------------------------
+
+5. OBSERVAÇÕES ADICIONAIS
+
+--------------------------------------------------------------------------------
+
+- O jogo conta com duas fases distintas (Fase 1 - Floresta e Fase 2 - Caverna
+
+  do Boitatá), que podem ser jogadas sequencialmente ou selecionadas pelo menu.
+
+- A persistência de dados (salvar/carregar partida e ranking) é realizada em
+
+  arquivos de texto (.txt) armazenados no diretório "saves/".
+
+================================================================================

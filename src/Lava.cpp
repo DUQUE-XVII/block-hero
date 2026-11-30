@@ -3,8 +3,26 @@
 Lava::Lava()
     : Dano(3)
 {
-    retangulo->setSize({60.f, 12.f});               // criarPlataforma redefine
-    retangulo->setFillColor(sf::Color(255, 0, 0)); // vermelho
+    static sf::Texture texturaLava;
+    static bool carregou = false;
+
+    if (!carregou) {
+        if (texturaLava.loadFromFile("assets/Obstaculos/Lava.jpg")) { // ajuste o caminho da sua pasta
+            texturaLava.setRepeated(true);
+            carregou = true;
+        } else {
+            std::cerr << "Erro ao carregar textura da Lava" << std::endl;
+        }
+    }
+
+    retangulo->setSize({60.f, 12.f}); // mantenha o tamanho que você já usa
+
+    if (carregou) {
+        retangulo->setTexture(&texturaLava);
+        retangulo->setFillColor(sf::Color::White); // evita tingir a imagem
+    } else {
+        retangulo->setFillColor(sf::Color::Red);
+    }
     dano = true;
     srand(time(NULL));
 }

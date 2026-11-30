@@ -17,6 +17,7 @@ Fase_Boss::Fase_Boss(Jogador* jogador)
 }
 
     carregarTextura("assets/Fundo/caverna.jpg", sf::IntRect({0, 0}, {663, 442}));
+
 }
 
 Fase_Boss::~Fase_Boss() {}
@@ -55,6 +56,7 @@ void Fase_Boss::iniciarFase()
     }
 
     criarLimitesArena();
+
 
     int numPlats = sortear(3, 5);
     int numLavas = sortear(3, 5);
