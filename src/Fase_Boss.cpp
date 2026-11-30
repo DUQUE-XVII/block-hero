@@ -10,6 +10,13 @@ Fase_Boss::Fase_Boss(Jogador* jogador)
       chefoesRestantes(0),
       chefaoAtual(nullptr)
 {
+    if (retangulo != nullptr) {
+    retangulo->setSize(sf::Vector2f(800.f, 600.f));
+    retangulo->setPosition(sf::Vector2f(0.f, 0.f));
+    retangulo->setFillColor(sf::Color::White);
+}
+
+    carregarTextura("assets/Fundo/caverna.jpg", sf::IntRect({0, 0}, {663, 442}));
 }
 
 Fase_Boss::~Fase_Boss() {}

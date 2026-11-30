@@ -52,6 +52,7 @@ void Fase::criarLimitesArena() {
 }
 
 void Fase::desenhar() {
+    Ente::desenhar();
     if (pFisica != nullptr)
         pFisica->desenharEntidades();
 

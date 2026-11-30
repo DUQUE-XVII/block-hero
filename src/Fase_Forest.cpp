@@ -9,6 +9,14 @@ Fase_Forest::Fase_Forest(Jogador* jogador)
       maxCogumelos(5),
       maxPlantas(4)
 {
+    if (retangulo != nullptr) {
+    retangulo->setSize(sf::Vector2f(800.f, 600.f));
+    retangulo->setPosition(sf::Vector2f(0.f, 0.f));
+    retangulo->setFillColor(sf::Color::White); // Evita tingir ou esconder a textura
+}
+
+// Ajuste o caminho e o retângulo conforme a resolução real da sua imagem
+    carregarTextura("assets/Fundo/floresta.jpg", sf::IntRect({0, 0}, {663, 442}));
 }
 
 Fase_Forest::~Fase_Forest() {}
