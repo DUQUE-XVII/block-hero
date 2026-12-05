@@ -82,6 +82,7 @@ void Fase_Boss::iniciarFase()
        list<Plataforma*> fixas;
     auto itPlat = plats.begin();
     int livreChaoX = 180; // começa logo após o spawn do jogador (x = 100..140)
+    const int distanciaMinimaLavas = 100;
 
     for (int i = 0; i < numLavas; ++i)
     {
@@ -112,9 +113,10 @@ void Fase_Boss::iniciarFase()
             criarPlataforma(static_cast<float>(xLava), 548.f,
                             larguraLava, 12, new Lava());
 
-            livreChaoX = xLava + larguraLava + 35;
+            livreChaoX = xLava + larguraLava + distanciaMinimaLavas;
         }
-    }
+
+        }
     }
 
     tornarPlataformasMoveis(plats, fixas);

@@ -17,7 +17,7 @@ public:
     virtual ~Planta_Acida();
 
     void executar() override;
-    void mover() override; // A planta é fixa; não precisa se deslocar.
+    void mover() override;
     void setEstado(int v, int cont);
 
     void salvar() override;
